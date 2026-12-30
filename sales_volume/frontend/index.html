@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Volume Intelligence</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-logo">SV</div><div><h2>SALES VOLUME</h2><span>INTELLIGENCE PLATFORM</span></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="navigation">
+    <button class="nav-item active" data-page="overview"><span>▦</span>Executive Overview</button>
+    <button class="nav-item" data-page="categories"><span>◫</span>Category Performance</button>
+    <button class="nav-item" data-page="merchants"><span>▤</span>Merchant Analysis</button>
+    <button class="nav-item" data-page="intelligence"><span>◈</span>Sales Intelligence</button>
+    <button class="nav-item" data-page="management"><span>⚙</span>Data Management</button>
+  </nav>
+  <div class="sidebar-footer"><i class="status-dot"></i>Local Analytics System</div>
+</aside>
+<main class="main-content">
+<header class="topbar"><div><div class="eyebrow">BANK MEGA · SALES ANALYTICS</div><h1 id="page-title">Executive Overview</h1></div><div class="topbar-right"><span class="live-status"><i class="status-dot"></i> API Connected</span><button class="refresh-button" id="refresh-btn">↻ Refresh</button></div></header>
+<section class="filter-panel">
+  <div class="filter-heading"><div><h3>FILTERS</h3><p>Refine all dashboard insights in one place</p></div><button id="reset-filters" class="text-button">Reset all</button></div>
+  <div class="filter-grid">
+    <div class="filter-field"><label for="year-filter">PERIOD · YEAR</label><select id="year-filter" aria-label="Select year"></select></div>
+    <div class="filter-field"><label for="month-filter">PERIOD · MONTH</label><div class="multi-select" data-select="month-filter"><button class="multi-trigger" type="button">All months <span>⌄</span></button><div class="multi-menu"><input class="multi-search" placeholder="Search month..."><div class="multi-options"></div></div></div></div>
+    <div class="filter-field"><label for="category-filter">CATEGORY</label><div class="multi-select" data-select="category-filter"><button class="multi-trigger" type="button">All categories <span>⌄</span></button><div class="multi-menu"><input class="multi-search" placeholder="Search category..."><div class="multi-options"></div></div></div></div>
+    <div class="filter-field"><label for="group-filter">MERCHANT GROUP</label><div class="multi-select" data-select="group-filter"><button class="multi-trigger" type="button">All groups <span>⌄</span></button><div class="multi-menu"><input class="multi-search" placeholder="Search merchant group..."><div class="multi-options"></div></div></div></div>
+    <div class="filter-field"><label for="merchant-filter">MERCHANT NAME</label><div class="multi-select" data-select="merchant-filter"><button class="multi-trigger" type="button">All merchants <span>⌄</span></button><div class="multi-menu"><input class="multi-search" placeholder="Search merchant..."><div class="multi-options"></div></div></div></div>
+  </div>
+  <div id="active-filter-chips" class="active-chips"></div><div class="interaction-hint">Tip: Click any chart bar, slice, or data point to cross-filter the dashboard. Click it again to clear that selection.</div>
+</section>
+<div id="error-message" class="error-message hidden"></div><div id="loading-message" class="loading-message hidden">Updating dashboard...</div>
+<section class="page-section active" id="page-overview">
+  <div class="kpi-grid">
+    <article class="kpi-card accent-blue"><span>TOTAL SALES VOLUME</span><strong id="kpi-total">-</strong><small>Based on selected filters</small></article>
+    <article class="kpi-card accent-teal"><span>ACTIVE MERCHANTS</span><strong id="kpi-merchants">-</strong><small>Unique merchant names</small></article>
+    <article class="kpi-card accent-orange"><span>TOP SALES MONTH</span><strong id="kpi-best-month">-</strong><small id="kpi-best-value">-</small></article>
+    <article class="kpi-card accent-purple"><span>AVERAGE MONTHLY SALES</span><strong id="kpi-average">-</strong><small>Average across selected months</small></article>
+  </div>
+  <div class="content-grid"><article class="panel"><div class="panel-heading"><div><h3>Monthly Sales Trend</h3><p>Current year versus previous year · Monthly sales volume</p></div></div><div id="overview-chart" class="chart-area"></div></article><article class="panel"><div class="panel-heading"><div><h3>Top 10 Merchants</h3><p>Ranked by total sales volume</p></div></div><div id="top-merchants-chart" class="chart-area"></div></article></div>
+</section>
+<section class="page-section" id="page-categories">
+  <div class="section-intro"><h2>Category Performance</h2><p>Understand sales mix and contribution across business categories.</p></div>
+  <div class="content-grid category-grid"><article class="panel"><div class="panel-heading"><div><h3>Sales by Category</h3><p>Total sales volume per category</p></div></div><div id="category-chart" class="chart-area"></div></article><article class="panel"><div class="panel-heading"><div><h3>Category Contribution</h3><p>Share of total sales</p></div></div><div id="category-pie" class="chart-area pie-area"></div></article></div>
+  <article class="panel"><div class="panel-heading"><div><h3>Category Monthly Trend</h3><p>Monthly sales movement by category (top 8 categories)</p></div></div><div id="category-trend-chart" class="chart-area tall-chart"></div></article>
+  <article class="panel"><div class="panel-heading"><div><h3>Category Summary & YoY Growth</h3><p>Current sales, contribution and growth versus the same months last year</p></div></div><div class="table-wrapper"><table><thead><tr><th>Category</th><th>Sales Volume</th><th>Contribution</th><th>YoY Growth</th></tr></thead><tbody id="category-table"></tbody></table></div></article>
+</section>
+<section class="page-section" id="page-merchants">
+  <div class="section-intro"><h2>Merchant Analysis</h2><p>Compare merchant performance across monthly and quarterly periods.</p></div>
+  <article class="panel"><div class="panel-heading controls-heading"><div><h3>Top 10 Merchants by Period</h3><p>Switch between monthly and quarterly ranking</p></div><div class="inline-controls"><select id="rank-period-type"><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option></select><select id="rank-period"></select></div></div><div id="merchant-ranking-chart" class="chart-area tall-chart"></div><div class="table-wrapper"><table><thead><tr><th>Rank</th><th>Merchant</th><th>Sales Volume</th><th>Contribution</th></tr></thead><tbody id="merchant-ranking-table"></tbody></table></div></article>
+  <article class="panel"><div class="panel-heading"><div><h3>Merchant YoY Growth</h3><p>Every merchant compared with the same selected months in the previous year</p></div></div><div class="table-wrapper"><table><thead><tr><th>Merchant</th><th>Current Sales</th><th>Previous Year Sales</th><th>YoY Growth</th></tr></thead><tbody id="merchant-yoy-table"></tbody></table></div></article>
+  <article class="panel"><div class="panel-heading"><div><h3>Merchant Comparison</h3><p>Select 2–6 merchants to compare monthly sales volume.</p></div></div><div class="comparison-picker"><div id="comparison-selects" class="comparison-chips"></div><div class="comparison-actions"><select id="comparison-merchant"></select><button id="add-merchant" class="secondary-button">Add merchant</button></div></div><div id="merchant-comparison-chart" class="chart-area tall-chart"></div><div class="table-wrapper"><table><thead><tr><th>Merchant</th><th>Total Sales</th><th>Contribution</th></tr></thead><tbody id="merchant-comparison-table"></tbody></table></div></article>
+</section>
+<section class="page-section" id="page-intelligence">
+  <div class="section-intro"><h2>Sales Intelligence</h2><p>Identify growth drivers, portfolio concentration, monthly patterns and merchant dependency.</p></div>
+  <div class="kpi-grid"><article class="kpi-card accent-blue"><span>TOTAL SALES</span><strong id="intel-total">-</strong><small>Selected portfolio</small></article><article class="kpi-card accent-teal"><span>ACTIVE MERCHANTS</span><strong id="intel-active">-</strong><small>Unique merchants</small></article><article class="kpi-card accent-orange"><span>TOP 5 SALES SHARE</span><strong id="intel-top5">-</strong><small>Portfolio concentration</small></article><article class="kpi-card accent-purple"><span>AVERAGE SALES / MERCHANT</span><strong id="intel-average">-</strong><small>Average contribution</small></article></div>
+  <article class="panel"><div class="panel-heading controls-heading"><div><h3>1. Sales Growth Decomposition</h3><p>Find merchants with the largest increase or decrease.</p></div><div class="inline-controls"><select id="base-month"></select><select id="compare-month"></select></div></div><div class="kpi-grid compact-kpis"><article class="mini-kpi"><span>NET SALES CHANGE</span><strong id="intel-net-change">-</strong><small id="intel-growth">-</small></article><article class="mini-kpi"><span>BASE MONTH SALES</span><strong id="intel-base-sales">-</strong><small id="intel-base-label">-</small></article><article class="mini-kpi"><span>COMPARISON SALES</span><strong id="intel-compare-sales">-</strong><small id="intel-compare-label">-</small></article></div><div class="content-grid"><div><h4>Top Sales Drivers</h4><div class="table-wrapper"><table><thead><tr><th>Merchant</th><th>Change</th><th>Change %</th></tr></thead><tbody id="drivers-table"></tbody></table></div></div><div><h4>Biggest Sales Decliners</h4><div class="table-wrapper"><table><thead><tr><th>Merchant</th><th>Change</th><th>Change %</th></tr></thead><tbody id="decliners-table"></tbody></table></div></div></div></article>
+  <div class="content-grid"><article class="panel"><div class="panel-heading"><div><h3>2. Sales Concentration</h3><p>Merchant contribution to total portfolio sales.</p></div></div><div id="concentration-chart" class="chart-area"></div></article><article class="panel"><div class="panel-heading"><div><h3>Concentration Summary</h3><p>Share generated by largest merchants.</p></div></div><div class="summary-stat"><span>TOP 10 MERCHANT SHARE</span><strong id="top10-share">-</strong></div><div class="summary-stat"><span>TOP 20 MERCHANT SHARE</span><strong id="top20-share">-</strong></div><div class="summary-stat"><span>TOP MERCHANT</span><strong id="top-merchant">-</strong></div></article></div>
+  <article class="panel"><div class="panel-heading"><div><h3>3. Monthly Pattern & Anomaly Monitor</h3><p>Monthly sales heatmap and unusual deviations against the prior three-month average.</p></div></div><div id="monthly-pattern-chart" class="chart-area heatmap-area"></div><div class="table-wrapper"><table><thead><tr><th>Month</th><th>Sales</th><th>Prior 3M Average</th><th>Deviation</th><th>Z-Score</th><th>Status</th></tr></thead><tbody id="anomaly-table"></tbody></table></div></article>
+  <article class="panel"><div class="panel-heading"><div><h3>4. Merchant Dependency Simulator</h3><p>Estimate the portfolio impact if a selected merchant's sales decline.</p></div></div><div class="simulator-controls"><select id="dependency-merchant"></select><label>Assumed sales change <strong id="decline-label">10%</strong><input id="decline-slider" type="range" min="-100" max="100" step="5" value="-10"></label></div><div class="simulator-results"><div><span>CURRENT CONTRIBUTION</span><strong id="dependency-share">-</strong></div><div><span>PROJECTED CONTRIBUTION</span><strong id="dependency-projected-share">-</strong></div><div><span>ESTIMATED SALES IMPACT (LOSS / GAIN)</span><strong id="dependency-loss">-</strong></div><div><span>PROJECTED PORTFOLIO SALES</span><strong id="dependency-projected">-</strong></div></div></article>
+</section>
+<section class="page-section" id="page-management"><div class="section-intro"><h2>Data Management</h2><p>Manage the workbook used as the dashboard data source.</p></div><article class="panel"><h3>Current Data Source</h3><p class="management-file">data/sales_volume.xlsx</p><p class="muted">This version uses the Fixed worksheet as its source. Excel upload and category mapping editor are not included in this visual and analytics upgrade.</p><div class="notice">Please keep a backup of the workbook before replacing it manually.</div></article></section>
+<footer class="footer">Sales Volume Intelligence · Local Analytics</footer>
+</main></div>
+<script src="/static/app.js"></script>
+</body></html>
